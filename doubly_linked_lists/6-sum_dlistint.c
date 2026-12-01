@@ -8,7 +8,7 @@
  * @head: pointer to the head of the list
  *
  * Return: Returns the sum of all the nodes data
- * or NULL if an error occurs
+ * or 0 if the list is empty
  */
 int sum_dlistint(dlistint_t *head)
 {
@@ -16,7 +16,7 @@ int sum_dlistint(dlistint_t *head)
 	int sum = 0;
 
 	if (head == NULL)
-		return (NULL);
+		return (0);
 	cursor = head;
 	while (cursor != NULL)
 	{
