@@ -14,7 +14,7 @@
 dlistint_t *get_dnodeint_at_index(dlistint_t *head, unsigned int index)
 {
 	unsigned int i;
-	dlistint_t cursor;
+	dlistint_t *cursor;
 
 	if (head == NULL)
 		return (NULL);
@@ -23,7 +23,7 @@ dlistint_t *get_dnodeint_at_index(dlistint_t *head, unsigned int index)
 	{
 		if (cursor != NULL)
 		{
-			cursor = cursor->next
+			cursor = cursor->next;
 		}
 		else
 			return (NULL);
