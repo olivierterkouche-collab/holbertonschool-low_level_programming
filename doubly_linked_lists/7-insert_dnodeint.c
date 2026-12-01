@@ -18,7 +18,7 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 	dlistint_t *cursor;
 	dlistint_t *new;
 
-	if (head == NULL)
+	if (*h == NULL)
 		return (NULL);
 	cursor = *h;
 	if (idx == 0)
