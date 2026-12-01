@@ -18,9 +18,6 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 	dlistint_t *cursor;
 	dlistint_t *new;
 
-	if (*h == NULL)
-		return (NULL);
-	cursor = *h;
 	if (idx == 0)
 	{
 		new = add_dnodeint(h, n);
@@ -28,6 +25,8 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 			return (NULL);
 		return (new);
 	}
+	if (*h == NULL)
+		return (NULL);
 	i = dlistint_len(*h);
 	if (idx == i)
 	{
@@ -36,6 +35,7 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 			return (NULL);
 		return (new);
 	}
+	cursor = *h;
 	for (i = 0; i < idx; i++)
 	{
 		if (cursor != NULL)
