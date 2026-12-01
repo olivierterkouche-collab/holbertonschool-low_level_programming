@@ -11,7 +11,7 @@
  */
 size_t print_dlistint(const dlistint_t *h)
 {
-	dlistint_t *cursor;
+	const dlistint_t *cursor;
 	unsigned int nodecount = 0;
 
 	cursor = h;
