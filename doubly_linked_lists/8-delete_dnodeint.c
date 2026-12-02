@@ -20,7 +20,7 @@ int delete_dnodeint_at_index(dlistint_t **head, unsigned int index)
 	if (*head == NULL)
 		return (-1);
 	cursor = *head;
-	if (idx == 0)
+	if (index == 0)
 	{
 		*head = cursor->next;
 		(*head)->prev = NULL;
@@ -50,6 +50,7 @@ int delete_dnodeint_at_index(dlistint_t **head, unsigned int index)
 	cursor->prev->next = cursor->next;
 	cursor->next->prev = cursor->prev;
 	free(cursor);
+	return (1);
 }
 
 /**
