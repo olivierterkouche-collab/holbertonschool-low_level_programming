@@ -22,13 +22,16 @@ int delete_dnodeint_at_index(dlistint_t **head, unsigned int index)
 	cursor = *head;
 	if (index == 0)
 	{
-		*head = cursor->next;
-		(*head)->prev = NULL;
+		if (cursor->next != NULL)
+		{
+			*head = cursor->next;
+			(*head)->prev = NULL;
+		}
 		free(cursor);
 		return (1);
 	}
 	len = dlistint_len(*head);
-	if (index == len)
+	if (index == (len - 1))
 	{
 		while (cursor->next != NULL)
 		{
