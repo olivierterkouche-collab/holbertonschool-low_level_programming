@@ -43,7 +43,10 @@ int delete_dnodeint_at_index(dlistint_t **head, unsigned int index)
 	}
 	for (i = 0; i < index; i++)
 	{
-		cursor = cursor->next;
+		if (cursor->next != NULL)
+			cursor = cursor->next;
+		else
+			return (-1);
 	}
 	cursor->prev->next = cursor->next;
 	cursor->next->prev = cursor->prev;
