@@ -22,26 +22,26 @@ int store_add(store_t *st, session_t *s)
 {
 	node_t *n, *cur;
 
-    if (!s)
-        return 0;
-	if (!st || !s->id)
-    {
-        session_destroy(s);
+	if (!s)
 		return 0;
-    }
+	if (!st || !s->id)
+	{
+		session_destroy(s);
+		return 0;
+	}
 	cur = st->head;
 	while (cur) {
 		if (cur->sess && cur->sess->id && strcmp(cur->sess->id, s->id) == 0)
-        {
-            session_destroy(s);
+		{
+			session_destroy(s);
 			return 0;
-        }    
+		}    
 		cur = cur->next;
 	}
 
 	n = node_create(s);
 	if (!n) {
-        session_destroy(s);
+		session_destroy(s);
 		return 0;
 	}
 
