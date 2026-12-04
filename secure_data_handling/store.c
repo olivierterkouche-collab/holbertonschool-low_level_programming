@@ -24,7 +24,6 @@ int store_add(store_t *st, session_t *s)
 
     if (!s)
         return 0;
-
 	if (!st || !s->id)
     {
         session_destroy(s);
